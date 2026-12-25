@@ -274,7 +274,10 @@
           <input id="music-file-input" type="file" accept="audio/*" hidden />
           🎶 自定义背景音乐 (MP3)
         </label>
-        <button id="btn-reset-photos" class="text-btn">恢复线条小狗示例卡</button>
+        <div style="display:flex;gap:10px;align-items:center;">
+          <button id="btn-export-photos" class="text-btn" title="导出当前所有照片">导出照片</button>
+          <button id="btn-reset-photos" class="text-btn">恢复默认照片</button>
+        </div>
       </div>
 
       <div id="photo-grid" class="photo-grid"></div>
@@ -284,6 +287,6 @@
   <!-- 提示 Toast -->
   <div id="toast" class="toast hidden"></div>
 
-  <script type="module" src="./src/main.js?v=30"></script>
+  <script type="module" src="./src/main.js?v=32"></script>
 </body>
 </html>

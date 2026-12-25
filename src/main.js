@@ -1,5 +1,5 @@
 import { ChristmasTreeScene, SCENE_MODE } from './treeScene.js?v=30';
-import { PhotoStore, processImageFile } from './photos.js';
+import { PhotoStore, processImageFile } from './photos.js?v=32';
 import { ChristmasMusicEngine } from './music.js';
 import { HandTracker, GESTURE } from './handTracker.js';
 
@@ -43,6 +43,7 @@ const dom = {
   dropZone: document.getElementById('drop-zone'),
   photoFileInput: document.getElementById('photo-file-input'),
   musicFileInput: document.getElementById('music-file-input'),
+  btnExportPhotos: document.getElementById('btn-export-photos'),
   btnResetPhotos: document.getElementById('btn-reset-photos'),
   photoGrid: document.getElementById('photo-grid'),
 
@@ -254,6 +255,22 @@ dom.dropZone.addEventListener('drop', (e) => {
   if (e.dataTransfer?.files?.length) {
     handleImageFiles(e.dataTransfer.files);
   }
+});
+
+dom.btnExportPhotos?.addEventListener('click', () => {
+  const payload = JSON.stringify({
+    photos: photos.map((p) => ({ id: p.id, name: p.name, dataUrl: p.dataUrl })),
+  });
+  const blob = new Blob([payload], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'exported-photos.json';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+  showToast(`已导出 ${photos.length} 张照片`);
 });
 
 dom.btnResetPhotos.addEventListener('click', async () => {
